@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -154,10 +153,9 @@ audio {
     display: block;
     font-size: 16px;
     font-weight: normal;
-    text-align: left;
 }
 
-/* TEXTO DE LA CARTA */
+/* DEDICATORIA */
 
 .dedicatoria {
     max-width: 750px;
@@ -233,7 +231,7 @@ h2 {
     }
 }
 
-/* FOTO Y FRASE */
+/* VENTANA DE RECUERDOS */
 
 .ventana-recuerdo {
     position: fixed;
@@ -256,7 +254,6 @@ h2 {
     max-width: 390px;
     text-align: center;
     box-shadow: 0 8px 30px #23061588;
-    animation: aparecer 0.4s;
 }
 
 .recuerdo-contenido img {
@@ -329,17 +326,19 @@ h2 {
     <!-- FOTO PRINCIPAL -->
     <img
         class="foto-principal"
-        src="pedida%20de%20novia.jpg"
+        src="2da%20pedida.jpg"
         alt="Nuestra pedida de novios"
         onerror="errorFoto(this)"
     >
 
     <div class="frase-principal">
-        Eres lo más bonito que me ha pasado en la vida, y si pudiera elegir de nuevo, te elegiría a ti una y mil veces. ❤️♾️
+        Eres lo más bonito que me ha pasado en la vida,
+        y si pudiera elegir de nuevo, te elegiría a ti
+        una y mil veces. ❤️♾️
     </div>
 
     <!-- CANCIÓN -->
-    <audio id="musica" controls loop>
+    <audio id="musica" controls loop preload="metadata">
         <source src="Prision%20de%20amor.mp3" type="audio/mpeg">
         Tu navegador no puede reproducir este audio.
     </audio>
@@ -349,17 +348,30 @@ h2 {
         <strong>Para: Fer ♥️</strong>
     </div>
 
+    <!-- CARTA -->
     <div class="dedicatoria">
 
-        Hoy celebramos 11 meses de esta historia tan bonita que estamos construyendo juntos🥺♥️ Parece que fue ayer cuando comenzó todo, y hoy me siento muy feliz de tenerte a mi lado. Gracias por cada sonrisa, cada abrazo, cada momento y hasta por esos pequeños detalles que hacen que te siga eligiendo todos los días.
+        Hoy celebramos 11 meses de esta historia tan bonita
+        que estamos construyendo juntos🥺♥️ Parece que fue
+        ayer cuando comenzó todo, y hoy me siento muy feliz
+        de tenerte a mi lado. Gracias por cada sonrisa,
+        cada abrazo, cada momento y hasta por esos pequeños
+        detalles que hacen que te siga eligiendo todos los días.
 
         <br><br>
 
-        Quiero que sepas que no importa lo que venga, mi deseo sigue siendo el mismo: seguir caminando contigo, seguir creciendo juntos y hacer que nuestro amor sea cada día más grande. No busco a nadie más, porque si algo tengo claro es que quiero seguir escribiendo mi historia contigo.
+        Quiero que sepas que no importa lo que venga,
+        mi deseo sigue siendo el mismo: seguir caminando
+        contigo, seguir creciendo juntos y hacer que nuestro
+        amor sea cada día más grande. No busco a nadie más,
+        porque si algo tengo claro es que quiero seguir
+        escribiendo mi historia contigo.
 
         <br><br>
 
-        TE AMO MUCHÍSIMO, mi niña. Que estos 11 meses sean apenas el comienzo de una vida llena de momentos hermosos juntos. ♥️♾️
+        TE AMO MUCHÍSIMO, mi niña. Que estos 11 meses sean
+        apenas el comienzo de una vida llena de momentos
+        hermosos juntos. ♥️♾️
 
     </div>
 
@@ -389,6 +401,14 @@ h2 {
      onerror="this.style.display='none'">
 
 <script>
+
+/*
+IMPORTANTE:
+Todos los archivos se buscan directamente
+en la misma carpeta que index.html.
+*/
+
+// FOTOGRAFÍAS
 
 const fotografias = [
     "1.jpg",
@@ -420,6 +440,8 @@ const fotografias = [
     "visita acatlan.jpg"
 ];
 
+// LAS CUATRO FOTOS DEL COLLAGE
+
 const fotosCollage = [
     "1.jpg",
     "2.jpg",
@@ -427,12 +449,16 @@ const fotosCollage = [
     "3.jpg"
 ];
 
+// FOTOS PARA LOS CORAZONES
+
 const fotosRecuerdos = fotografias.filter(
-    foto => !fotosCollage.includes(foto) &&
-            foto !== "pedida de novia.jpg"
+    foto =>
+        !fotosCollage.includes(foto) &&
+        foto !== "pedida de novia.jpg" &&
+        foto !== "2da pedida.jpg"
 );
 
-/* FRASES ROMÁNTICAS VARIADAS */
+// FRASES ROMÁNTICAS
 
 const frases = [
     "Cada recuerdo contigo se convierte en uno de mis favoritos. ❤️",
@@ -483,7 +509,8 @@ const frases = [
     "Mi parte favorita de cada recuerdo siempre eres tú. 🥺"
 ];
 
-/* RUTAS CORREGIDAS DE ARCHIVOS */
+// RUTAS DE IMÁGENES
+// SIN CARPETA IMAGENES
 
 function rutaImagen(nombre) {
     return nombre.split("/")
@@ -491,11 +518,12 @@ function rutaImagen(nombre) {
         .join("/");
 }
 
-/* CARGAR COLLAGE */
+// CARGAR COLLAGE
 
 const galeria = document.getElementById("galeria");
 
 fotosCollage.forEach(function(nombre) {
+
     const img = document.createElement("img");
 
     img.src = rutaImagen(nombre);
@@ -509,17 +537,20 @@ fotosCollage.forEach(function(nombre) {
     galeria.appendChild(img);
 });
 
+// ERROR DE IMAGEN
+
 function errorFoto(img) {
     img.alt = "No se encontró el archivo: " + img.src;
     img.style.background = "#fff4f8";
     img.style.padding = "15px";
 }
 
-/* ABRIR CARTA */
+// ABRIR CARTA
 
 let cartaAbierta = false;
 
 function abrirCarta() {
+
     if (cartaAbierta) return;
 
     cartaAbierta = true;
@@ -527,7 +558,9 @@ function abrirCarta() {
     document.getElementById("sobre").classList.add("abierto");
 
     setTimeout(function() {
+
         document.getElementById("portada").style.display = "none";
+
         document.getElementById("contenido").style.display = "block";
 
         document.getElementById("snoopy").classList.add("visible");
@@ -538,16 +571,20 @@ function abrirCarta() {
         const musica = document.getElementById("musica");
 
         musica.play().catch(function() {});
+
     }, 850);
 }
 
-/* EXPLOSIÓN INICIAL */
+// EXPLOSIÓN INICIAL
 
 function explosionInicial() {
+
     for (let i = 0; i < 400; i++) {
+
         const corazon = document.createElement("div");
 
         corazon.textContent = Math.random() > 0.5 ? "❤️" : "💕";
+
         corazon.style.position = "fixed";
         corazon.style.left = "50%";
         corazon.style.top = "50%";
@@ -573,51 +610,63 @@ function explosionInicial() {
         });
 
         document.body.appendChild(corazon);
+
         setTimeout(() => corazon.remove(), 2300);
     }
 }
 
-/* CORAZONES FLOTANTES */
+// CORAZONES FLOTANTES
 
 let indiceFoto = 0;
 
 function iniciarCorazones() {
+
     setInterval(function() {
+
         const corazon = document.createElement("div");
 
         corazon.className = "corazon-flotante";
+
         corazon.textContent = ["❤️", "💕", "💗", "💖"][
             Math.floor(Math.random() * 4)
         ];
 
         corazon.style.left = Math.random() * 95 + "vw";
+
         corazon.style.animationDuration =
             (5 + Math.random() * 5) + "s";
 
         corazon.addEventListener("click", function(e) {
+
             e.stopPropagation();
 
             explotarCorazones(e.clientX, e.clientY);
+
             mostrarRecuerdo();
 
             corazon.remove();
         });
 
         document.body.appendChild(corazon);
+
         setTimeout(() => corazon.remove(), 11000);
+
     }, 650);
 }
 
-/* EXPLOSIÓN DE CORAZONCITOS */
+// EXPLOSIÓN DE CORAZONCITOS
 
 function explotarCorazones(x, y) {
+
     for (let i = 0; i < 18; i++) {
+
         const mini = document.createElement("div");
 
         mini.className = "mini-corazon";
         mini.textContent = "💕";
         mini.style.left = x + "px";
         mini.style.top = y + "px";
+
         mini.style.fontSize = (12 + Math.random() * 15) + "px";
 
         mini.style.setProperty(
@@ -631,13 +680,17 @@ function explotarCorazones(x, y) {
         );
 
         document.body.appendChild(mini);
+
         setTimeout(() => mini.remove(), 1200);
     }
 }
 
-/* FOTO Y FRASE AL TOCAR UN CORAZÓN */
+// FOTO Y FRASE AL TOCAR UN CORAZÓN
 
 function mostrarRecuerdo() {
+
+    if (fotosRecuerdos.length === 0) return;
+
     const foto = fotosRecuerdos[
         indiceFoto % fotosRecuerdos.length
     ];
@@ -652,34 +705,42 @@ function mostrarRecuerdo() {
 
     ventana.className = "ventana-recuerdo";
 
-    ventana.innerHTML = `
-        <div class="recuerdo-contenido">
-            <img src="${rutaImagen(foto)}"
-                 alt="Uno de nuestros recuerdos">
+    const contenido = document.createElement("div");
 
-            <div class="recuerdo-frase">
-                ${frase}
-            </div>
+    contenido.className = "recuerdo-contenido";
 
-            <div class="cerrar">
-                Toca para seguir viendo nuestros recuerdos ❤️
-            </div>
-        </div>
-    `;
+    const imagen = document.createElement("img");
 
-    ventana.addEventListener("click", function() {
-        ventana.remove();
-    });
-
-    document.body.appendChild(ventana);
-
-    const imagen = ventana.querySelector("img");
+    imagen.src = rutaImagen(foto);
+    imagen.alt = "Uno de nuestros recuerdos";
 
     imagen.onerror = function() {
         this.alt = "No se encontró la fotografía: " + foto;
         this.style.background = "#ead9f3";
         this.style.padding = "20px";
     };
+
+    const texto = document.createElement("div");
+
+    texto.className = "recuerdo-frase";
+    texto.textContent = frase;
+
+    const cerrar = document.createElement("div");
+
+    cerrar.className = "cerrar";
+    cerrar.textContent = "Toca para seguir viendo nuestros recuerdos ❤️";
+
+    contenido.appendChild(imagen);
+    contenido.appendChild(texto);
+    contenido.appendChild(cerrar);
+
+    ventana.appendChild(contenido);
+
+    ventana.addEventListener("click", function() {
+        ventana.remove();
+    });
+
+    document.body.appendChild(ventana);
 }
 
 </script>
