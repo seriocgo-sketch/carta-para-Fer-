@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -325,9 +326,10 @@ h2 {
 
     <h1>¡Felices 11 meses! 🥺♥️</h1>
 
+    <!-- FOTO PRINCIPAL -->
     <img
         class="foto-principal"
-        src="imagenes/pedida%20de%20novia.jpg"
+        src="pedida%20de%20novia.jpg"
         alt="Nuestra pedida de novios"
         onerror="errorFoto(this)"
     >
@@ -336,8 +338,9 @@ h2 {
         Eres lo más bonito que me ha pasado en la vida, y si pudiera elegir de nuevo, te elegiría a ti una y mil veces. ❤️♾️
     </div>
 
+    <!-- CANCIÓN -->
     <audio id="musica" controls loop>
-        <source src="musica/Prision%20de%20amor.mp3" type="audio/mpeg">
+        <source src="Prision%20de%20amor.mp3" type="audio/mpeg">
         Tu navegador no puede reproducir este audio.
     </audio>
 
@@ -378,9 +381,10 @@ h2 {
 
 </main>
 
+<!-- SNOOPY -->
 <img class="snoopy"
      id="snoopy"
-     src="imagenes/snoopy.png"
+     src="snoopy.png"
      alt="Snoopy"
      onerror="this.style.display='none'">
 
@@ -479,14 +483,15 @@ const frases = [
     "Mi parte favorita de cada recuerdo siempre eres tú. 🥺"
 ];
 
-// RUTAS DE IMÁGENES
+/* RUTAS CORREGIDAS DE ARCHIVOS */
 
 function rutaImagen(nombre) {
-    return "imagenes/" +
-        nombre.split("/").map(encodeURIComponent).join("/");
+    return nombre.split("/")
+        .map(encodeURIComponent)
+        .join("/");
 }
 
-// CARGAR COLLAGE
+/* CARGAR COLLAGE */
 
 const galeria = document.getElementById("galeria");
 
@@ -510,7 +515,7 @@ function errorFoto(img) {
     img.style.padding = "15px";
 }
 
-// ABRIR CARTA
+/* ABRIR CARTA */
 
 let cartaAbierta = false;
 
@@ -536,7 +541,7 @@ function abrirCarta() {
     }, 850);
 }
 
-// EXPLOSIÓN INICIAL
+/* EXPLOSIÓN INICIAL */
 
 function explosionInicial() {
     for (let i = 0; i < 400; i++) {
@@ -572,7 +577,7 @@ function explosionInicial() {
     }
 }
 
-// CORAZONES FLOTANTES
+/* CORAZONES FLOTANTES */
 
 let indiceFoto = 0;
 
@@ -603,7 +608,7 @@ function iniciarCorazones() {
     }, 650);
 }
 
-// EXPLOSIÓN DE CORAZONCITOS
+/* EXPLOSIÓN DE CORAZONCITOS */
 
 function explotarCorazones(x, y) {
     for (let i = 0; i < 18; i++) {
@@ -630,7 +635,7 @@ function explotarCorazones(x, y) {
     }
 }
 
-// FOTO Y FRASE AL TOCAR UN CORAZÓN
+/* FOTO Y FRASE AL TOCAR UN CORAZÓN */
 
 function mostrarRecuerdo() {
     const foto = fotosRecuerdos[
